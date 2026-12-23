@@ -10,6 +10,7 @@ A single-board brushed tiny whoop flight controller (65 mm class), inspired by t
 
 - STM32F411CEU6, BMI270 gyro, CC2500 receiver (FrSky D8/D16), USB-C
 - Four brushed motor outputs (AO3400A FETs, JST 1.25 mm plugs), 1S LiPo
+- Reverse-polarity guard: N-channel MOSFET (CSD13202Q2) in the battery return
 - Plus-shaped 4-layer board, 0.8 mm, 42 x 45 mm, parts on both sides, 25.5 mm whoop mounting holes
 - Firmware: [QuickSilver](https://github.com/BossHobby/QUICKSILVER), with the target in `firmware/claudecopter.yaml`
 - Camera board: 2 layers, takes a bought all-in-one analog whoop camera/VTX, sits on the same screws, has a 5 V boost
@@ -31,7 +32,8 @@ The `.kicad_pcb` files are the source of truth. Some finishing work on the fligh
 
 Check these before ordering:
 
-- **No reverse-polarity protection on the flight controller.** A battery lead soldered backwards is close to a short across the LiPo. Check polarity with a meter before connecting. (The camera board does have protection; the flight controller does not.)
+- **Motor current** was assumed at 6 A peak (about 1.5 A per motor), with no published figure to back it. The reverse-polarity MOSFET (Q5) was sized on that.
+- **Reverse-polarity protection** is untested. It also has a limit: swap a good pack for a reversed one within a moment and Q5 can still be on, conducting briefly.
 - **Motor plug polarity** (J4-J7, C43462) against a real motor lead. The footprint follows the maker's drawing, which has no pin numbers.
 - **RF.** The balun and filter are hand laid out, not copied from TI's CC2500 reference layout. The antenna match (L5, 6.8 nH) comes from Walsin's numbers for their own test board and has not been tuned on this one.
 - **Radio binding.** Never tried with any transmitter.

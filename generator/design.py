@@ -13,7 +13,7 @@ CC2500 RF network: TI SWRS040C Figure 3 and Table 15 (balun + LC filter), then a
 chip antenna (0R + two DNP shunts, tuned on the bench).
 Sensor: BMI270 on the KiCad BMI160 symbol: same LGA-14 pinout (Bosch BMI270 datasheet Table 22, checked).
 Power: 1S LiPo. Motors run straight off VBAT. VBAT and USB VBUS each go through a 1N5819WS (Basic C191023, was B5819WS) into VIN,
-so USB never charges the LiPo, then XC6206 -> +3V3.
+so USB never charges the LiPo, then XC6206 -> +3V3. Battery minus returns through Q5 (CSD13202Q2), a reverse-polarity guard.
 """
 
 FP_R = 'Resistor_SMD:R_0402_1005Metric'
@@ -63,7 +63,15 @@ C1U = 'C52923'    # 1 uF 0402 (JLC Basic) - not rechecked 12-16
 
 # ---------------------------------------------------------------- POWER
 tp('J1', 'VBAT', 'POWER', fp=FP_BATPAD, value='BAT+', note='1S LiPo lead, JST-PH 2.0 plug')
-tp('J2', 'GND', 'POWER', fp=FP_BATPAD, value='BAT-')
+tp('J2', 'BAT_N', 'POWER', fp=FP_BATPAD, value='BAT-', note='through Q5 to GND')
+# Reverse-polarity guard (12-23, Greg): low-side N-FET in the battery return, gate on BAT+. A right-way pack
+# turns it on (body diode first); a reversed pack leaves it off. TI SLPS313A: 10.4 mOhm max at VGS 3 V,
+# 11.6 at 2.5 V, so ~60 mV / 0.36 W at 6 A. 12 V VDS, +-8 V VGS (1S max 4.35 V). R12 feeds the gate from VBAT
+# (and bridges over USB_DM on the bottom, so the gate needs no inner-layer hop).
+add('Q5', 'Transistor_FET:CSD16301Q2', 'CSD13202Q2', 'Package_SON:Texas_DQK',
+    {'1': 'BAT_N', '2': 'BAT_N', '5': 'BAT_N', '6': 'BAT_N', '8': 'BAT_N', '3': 'Q5_G', '4': 'GND', '7': 'GND'},
+    'POWER', mpn='CSD13202Q2', lcsc='C187839', note='reverse-battery guard')
+R('R12', '10k', 'VBAT', 'Q5_G', 'POWER', lcsc='C25744', note='Q5 gate')
 Cap('C1', '22u 10V', 'VBAT', 'GND', 'POWER', fp=FP_C8, note='motor bulk', lcsc='C45783')
 Cap('C2', '22u 10V', 'VBAT', 'GND', 'POWER', fp=FP_C8, lcsc='C45783')
 schottky('D1', 'VBAT', 'VIN', 'POWER')
@@ -181,13 +189,13 @@ for n in range(1, 5):
     schottky('D%d' % (n + 2), 'MOT%d_N' % n, 'VBAT', blk, note='flyback' if n == 1 else '')
 
 # ---------------------------------------------------------------- ERC
-FLAGS = ['VBAT', 'VBUS', 'VIN', 'GND']
+FLAGS = ['VBAT', 'VBUS', 'VIN', 'GND', 'BAT_N']
 POWER_NETS = ('GND', '+3V3')
 
 # ---------------------------------------------------------------- schematic sheet (gen.py)
 SCH_BLOCKS = [
     ('POWER', 'POWER',
-     '1S LiPo on J1/J2 -> motors direct. D1 (VBAT) and D2 (USB VBUS) OR into VIN -> XC6206 -> +3V3.\n'
+     '1S LiPo on J1/J2 -> motors direct; Q5 in the BAT- return blocks a reversed pack. D1 (VBAT) and D2 (USB VBUS) OR into VIN -> XC6206 -> +3V3.\n'
      'VBAT / 2 to PB0 for the battery reading.', 170),
     ('MCU', 'STM32F411CEU6',
      'QuickSilver. Pin map = CrazyBee F4 FrSky target. 8 MHz HSE (QuickSilver F411 default).\n'

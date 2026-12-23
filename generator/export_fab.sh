@@ -81,7 +81,8 @@ ROT_FIX = {'C2836813': 180,   # BMI270 U3 (LGA-14): JLC's dot sits in the corner
 # (Q1/Q3 vs Q2/Q4, 12-18). Bottom parts get (BOT_C - rot); BOT_C is the part's own offset, 0 if not listed.
 BOT_C = {'C191023': 180,  # 1N5819WS D1-D6 (SOD-323); B5819WS C22624 needed 180, this model to be checked
          'C57131': 180,   # 8 MHz crystal Y1 (3225)
-         'C7519': 90}     # USBLC6-2SC6 U5 (SOT-23-6): JLC's model sits 90 off the pads
+         'C7519': 90,     # USBLC6-2SC6 U5 (SOT-23-6): JLC's model sits 90 off the pads
+         'C187839': 90}   # CSD13202Q2 Q5 (DQK WSON-6, 12-23): KiCad 270 gives CPL 180, dot on pad 1 in JLC's preview
 lcsc = {ref: r['LCSC'].strip().upper() for r in csv.DictReader(open(f'{out}/bom_all.csv'))
         for ref in r['Designator'].split(',')}
 # Checked before the file is written, so a stop never leaves a part-written CPL beside the zip.
