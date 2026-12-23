@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Claudecopter_cam")(type "KiCad")(uri "${KIPRJMOD}/claudecopter_cam.kicad_sym")(options "")(descr "Claudecopter camera board: TPS61023DRL"))
+)

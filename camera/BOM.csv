@@ -1,0 +1,16 @@
+Qty,Refs,Value,Footprint,MPN,LCSC,Placement
+5,C1 C2 C5 C6 C7,22u 25V,C_0805_2012Metric,,C45783,SMT
+1,C3,10u,C_0603_1608Metric,,C19702,SMT
+1,FB1,BLM18PG121SN1D,L_0603_1608Metric,BLM18PG121SN1D,C14709,SMT
+1,J1,BAT+,SolderWirePad_1x01_SMD_1x2mm,,,Wire pads: the part mounts on the enclosure
+1,J2,BAT-,SolderWirePad_1x01_SMD_1x2mm,,,Wire pads: the part mounts on the enclosure
+1,J3,BAT_F,SolderWirePad_1x01_SMD_1x2mm,,,Wire pads: the part mounts on the enclosure
+2,J4 J6,GND,SolderWirePad_1x01_SMD_1x2mm,,,Wire pads: the part mounts on the enclosure
+1,J5,5V,SolderWirePad_1x01_SMD_1x2mm,,,Wire pads: the part mounts on the enclosure
+1,L1,4.7u,L_Changjiang_FTC303015D,FTC303015D4R7MBCA,C48888325,SMT
+1,L2,1.5u,L_Changjiang_FTC303015D,FTC303015D1R5MBCA,C53281631,SMT
+1,Q1,AO3401A,SOT-23,AO3401A,C15127,SMT
+1,R1,1R,R_0603_1608Metric,,C22936,SMT
+1,R2,200k 1%,R_0603_1608Metric,,C25811,SMT
+1,R3,27k 1%,R_0603_1608Metric,,C22967,SMT
+1,U1,TPS61023DRLR,SOT-563,TPS61023DRLR,C919459,SMT

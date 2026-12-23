@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Claudecopter")(type "KiCad")(uri "${KIPRJMOD}/Claudecopter.pretty")(options "")(descr "Claudecopter local footprints"))
+)

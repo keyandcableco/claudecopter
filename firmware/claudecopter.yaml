@@ -1,0 +1,57 @@
+# QuickSilver target for the Claudecopter rev A (brushed 1S whoop, STM32F411CEU6 + BMI270 + CC2500).
+# Pin map copied from hamo-crazybeef4_frsky.yaml (BossHobby/Targets), cut down to what this board wires.
+# Built 12-18 with stock QuickSilver d75b85d (pio run -e claudecopter): builds, not yet run on a chip. Check against the schematic before flashing.
+#
+# - brushless: false -> pick output protocol "brushed" in the configurator (32 kHz PWM on the motor pins).
+# - vbat_scale: 20 -> VBAT/2 divider (R1 10k / R2 10k into PB0). QuickSilver's 110 is for 10k/1k.
+# - gyro_orientation: left out (0) until the board is on the bench; U3 sits rotated 0 on the top side.
+# - DMA: same streams as the CrazyBee target; the target build tool regenerates this block.
+name: claudecopter
+manufacturer: CUST
+mcu: stm32f411
+brushless: false
+leds:
+  - invert: true
+    pin: PC13
+serial_ports: []
+spi_ports:
+  - index: 1
+    miso: PA6
+    mosi: PA7
+    sck: PA5
+  - index: 3
+    miso: PB4
+    mosi: PB5
+    sck: PB3
+gyro:
+  port: 1
+  nss: PA4
+  exti: PA1
+rx_spi:
+  port: 3
+  nss: PA15
+  exti: PC14
+vbat: PB0
+vbat_scale: 20
+motor_pins:
+  - PB10     # M1 (TIM2_CH3). 12-18: was PB7, then PA8 (TIM1) for routing; stock QuickSilver never sets TIM1's MOE, so no TIM1 pins
+  - PB8      # M2 (TIM4_CH3)
+  - PA3      # M3 (TIM2_CH4 / TIM5_CH4 / TIM9_CH2), swapped from PB10 12-18
+  - PB6      # M4 (TIM4_CH1)
+dma:
+  SPI1_RX:
+    channel: 3
+    dma: DMA2_STREAM0
+    tag: SPI1_MISO
+  SPI1_TX:
+    channel: 3
+    dma: DMA2_STREAM3
+    tag: SPI1_MOSI
+  SPI3_RX:
+    channel: 0
+    dma: DMA1_STREAM0
+    tag: SPI3_MISO
+  SPI3_TX:
+    channel: 0
+    dma: DMA1_STREAM5
+    tag: SPI3_MOSI
